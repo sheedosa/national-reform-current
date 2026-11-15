@@ -12,7 +12,7 @@ The site has two built pages: Arabic at `/` (main) and English at `/en/`.
 2. Run **`python3 build.py`** (needs `pip install beautifulsoup4`). It writes `index.html`, `en/index.html` and `sitemap.xml`.
 3. Commit and push. Do not edit `index.html` or `en/index.html` by hand.
 
-- **Portrait**: add a photo as `assets/portrait.jpg` (4:5, about 800×1000) and set `PORTRAIT = 'assets/portrait.jpg'` in `assets/main.js`.
+- **Portrait**: replace `assets/portrait.jpg` and `assets/portrait.webp` (4:5, 640×800).
 - **Email**: set `EMAIL` at the top of `assets/main.js`; the email button then appears in the contact section.
 - **Logo and icons**: `assets/logo-512.png`, `logo-88.*`, `icon-192.png`, `apple-touch-icon.png`, `favicon-48.png`.
 - **Social share images**: `assets/og.png` (Arabic) and `assets/og-en.png` (English), 1200×630.

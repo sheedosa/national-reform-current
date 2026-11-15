@@ -40,6 +40,11 @@ def build(lang):
             el["aria-label"] = el["data-en-label"]
         del el["data-en-label"]
 
+    for el in soup.select("[data-en-alt]"):
+        if lang == "en":
+            el["alt"] = el["data-en-alt"]
+        del el["data-en-alt"]
+
     html = soup.html
     if lang == "en":
         html["lang"], html["dir"], html["data-base"] = "en", "ltr", "../"

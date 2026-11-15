@@ -4,10 +4,8 @@
 
   /* ---- Settings: fill these in when available ---- */
   var EMAIL = '';     // e.g. 'office@example.com' — the email button appears once set
-  var PORTRAIT = '';  // e.g. 'assets/portrait.jpg' — shows a photo in the Nasser Al-Senussi section
 
   var root = document.documentElement;
-  var base = root.getAttribute('data-base') || './';
   var header = document.querySelector('.site-header');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -86,24 +84,12 @@
     document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
   }
 
-  /* ---- Optional email + portrait ---- */
+  /* ---- Optional email ---- */
   if (EMAIL) {
     var mail = document.getElementById('mail');
     mail.href = 'mailto:' + EMAIL;
     mail.hidden = false;
   }
-  if (PORTRAIT) {
-    var img = new Image();
-    img.alt = '';
-    img.decoding = 'async';
-    img.className = 'photo';
-    img.onload = function () {
-      document.querySelector('.portrait').appendChild(img);
-      root.classList.add('has-photo');
-    };
-    img.src = base + PORTRAIT;
-  }
-
   /* ---- Start the hero sequence once fonts are in ---- */
   function ready() { requestAnimationFrame(function () { root.classList.add('ready'); }); }
   if (document.fonts && document.fonts.ready) {
