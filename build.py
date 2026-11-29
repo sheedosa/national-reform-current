@@ -45,6 +45,12 @@ def build(lang):
             el["alt"] = el["data-en-alt"]
         del el["data-en-alt"]
 
+    for a in soup.select('a[target="_blank"]'):
+        hint = soup.new_tag("span")
+        hint["class"] = "sr"
+        hint.string = " (opens in a new tab)" if lang == "en" else " (يفتح في نافذة جديدة)"
+        a.append(hint)
+
     html = soup.html
     if lang == "en":
         html["lang"], html["dir"], html["data-base"] = "en", "ltr", "../"

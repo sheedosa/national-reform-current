@@ -4,6 +4,7 @@
    visitors who ask for reduced motion. */
 (function () {
   'use strict';
+  window.__nrm = true; // tells the page the script loaded; otherwise content is shown without motion
 
   /* ---- Settings ---- */
   var EMAIL = '';     // e.g. 'office@example.com' — the email button appears once set
@@ -38,15 +39,21 @@
 
   /* ---- Mobile menu ---- */
   var menuBtn = document.querySelector('.menu-btn');
+  // while the menu is open, keep keyboard and screen-reader focus inside it
+  function setInert(on) {
+    ['main', 'footer'].forEach(function (sel) { var el = document.querySelector(sel); if (el) el.inert = on; });
+  }
   function closeMenu() {
     if (!root.classList.contains('menu-open')) return;
     root.classList.remove('menu-open');
     menuBtn.setAttribute('aria-expanded', 'false');
+    setInert(false);
     if (lenis) lenis.start();
   }
   menuBtn.addEventListener('click', function () {
     var open = root.classList.toggle('menu-open');
     menuBtn.setAttribute('aria-expanded', String(open));
+    setInert(open);
     if (lenis) { if (open) lenis.stop(); else lenis.start(); }
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
