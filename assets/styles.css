@@ -259,13 +259,16 @@ html[lang="ar"] .statement{line-height:1.9}
 .facts dd{font-weight:700}
 
 /* press archive */
-.note{max-width:62ch;font-size:1.1rem;color:var(--muted);margin-top:4px}
-.press{margin-top:36px;display:grid;gap:12px}
+.note{max-width:62ch;font-size:1.05rem;color:var(--muted);margin-top:28px}
+.grp{font-family:var(--display);font-weight:800;font-size:1.3rem;line-height:1.4;color:var(--orange-txt);margin-top:36px;display:flex;align-items:center;gap:14px}
+.grp::after{content:"";flex:1;height:1px;background:var(--line)}
+.press .d{display:inline-block;margin-top:6px;color:var(--muted);font-size:1rem;line-height:1.7;max-width:70ch}
+.press{margin-top:16px;display:grid;gap:12px}
 .press a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 28px;align-items:center;padding:22px 26px;background:var(--glass);border:1px solid var(--line);border-radius:16px;text-decoration:none;transition:background .3s,border-color .3s,transform .4s var(--ease-out)}
 .press a:hover{background:rgba(255,255,255,.1);border-color:rgba(240,149,42,.6);transform:translateX(var(--nudge,-6px))}
 html[dir="ltr"] .press a{--nudge:6px}
 .press .t{font-family:var(--display);font-weight:700;font-size:clamp(1.1rem,1.9vw,1.35rem);line-height:1.55}
-.press .m{color:var(--muted);font-size:1rem}
+.press .m{color:var(--sky);font-size:.98rem;font-weight:700}
 .press .go{width:46px;height:46px;border-radius:50%;background:var(--orange);color:var(--ink);display:grid;place-items:center;transition:transform .35s var(--ease-out)}
 .press a:hover .go{transform:rotate(-12deg) scale(1.08)}
 .press .go svg{width:16px;height:16px}
