@@ -176,10 +176,6 @@
       words.forEach(function (w, i) { w.style.setProperty('--o', clamp(q - i, 0.22, 1).toFixed(2)); });
     }
 
-    if (portRect && portRect.bottom > 0 && portRect.top < vh) {
-      var t = (portRect.top + portRect.height / 2 - vh / 2) / vh; // about -1..1 around the centre
-      portraitImg.style.transform = 'translate3d(0,' + (t * -5).toFixed(2) + '%,0)';
-    }
   }
   function request() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
 
