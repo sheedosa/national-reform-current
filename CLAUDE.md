@@ -22,7 +22,9 @@ Charter wording and the biography are the client's text: do not rewrite them wit
 ## Waiting on the client
 - Contact email (button is built, hidden until `EMAIL` is set in `assets/main.js`).
 - Custom domain (then replace the github.io address in `src/index.html`, `build.py`, `robots.txt`, `404.html`).
-- The movement's Facebook page address (button currently opens a single post).
+- Confirm which Facebook link is personal and which is the movement's (set from message order, 5 Dec 2026; neither could be opened).
+- Africa Press item: headline taken from the link, page not opened. Le Pont "sortie de crise" item: date not confirmed.
+- His role: Le Pont de Genève (2 Dec 2026) says he "préside" the movement; the site states no role until the client asks.
 - Press archive items after no. 8, plus date and details for Le Pont de Genève.
 - Original logo file (current one is cropped from a screenshot).
 
