@@ -7,7 +7,7 @@
   window.__nrm = true; // tells the page the script loaded; otherwise content is shown without motion
 
   /* ---- Settings ---- */
-  var EMAIL = '';     // e.g. 'office@example.com' — the email button appears once set
+  var EMAIL = '';     // e.g. 'office@example.com' — the email button and address appear in the contact section once set
 
   var root = document.documentElement;
   var header = document.querySelector('.site-header');
@@ -195,11 +195,13 @@
 
   if (reduce || !steps) stepItems.forEach(function (li) { li.classList.add('on'); });
 
-  /* ---- Optional email ---- */
+  /* ---- Contact email: the main action of the contact section ---- */
   if (EMAIL) {
     var mail = document.getElementById('mail');
-    mail.href = 'mailto:' + EMAIL;
-    mail.hidden = false;
+    var addr = document.getElementById('mail-addr');
+    mail.href = addr.href = 'mailto:' + EMAIL;
+    addr.textContent = EMAIL;
+    document.getElementById('mailbox').hidden = false;
   }
 
   /* ---- Start the hero sequence once fonts are in ---- */

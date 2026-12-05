@@ -359,3 +359,10 @@ html[lang="en"] .head h2,html[lang="en"] .hero h1{line-height:1.12}
 .hex{transform:translate3d(0,var(--py,0px),0)}
 html[dir="rtl"] .hex.tr,html[dir="ltr"] .hex.bl{transform:translate3d(0,var(--py,0px),0) scaleX(-1)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mailbox{margin-top:36px;display:grid;justify-items:center;gap:10px}
+.mailbox[hidden]{display:none}
+.mailbox .btn{gap:10px;min-height:56px;padding-inline:34px;font-size:1.1em}
+.mailbox .btn svg{width:20px;height:20px;fill:currentColor}
+.contact .wrap .addr{margin:0;font-size:1.05rem}
+.addr a{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-underline-offset:4px}
+.mailbox+.social{margin-top:32px}
