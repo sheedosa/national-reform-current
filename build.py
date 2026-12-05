@@ -9,6 +9,8 @@ from bs4 import BeautifulSoup
 
 ROOT = pathlib.Path(__file__).parent
 URL = "https://sheedosa.github.io/national-reform-current/"
+# Contact email. Set it to switch on the message form (sent through FormSubmit) and the written address.
+EMAIL = ""
 SRC = (ROOT / "src/index.html").read_text(encoding="utf-8")
 
 EN_HEAD = {
@@ -50,6 +52,21 @@ def build(lang):
         hint["class"] = "sr"
         hint.string = " (opens in a new tab)" if lang == "en" else " (يفتح في نافذة جديدة)"
         a.append(hint)
+
+    form = soup.select_one("#msg")
+    if EMAIL and form:
+        del form["hidden"]
+        form["action"] = "https://formsubmit.co/" + EMAIL
+        form["data-ajax"] = "https://formsubmit.co/ajax/" + EMAIL
+        addr = soup.select_one("#mail-addr")
+        addr["href"] = "mailto:" + EMAIL
+        addr.string = EMAIL
+        for name, value in (("_subject", "رسالة من موقع التيار الوطني الإصلاحي" if lang == "ar" else "Message from the National Reform Movement website"),
+                            ("_template", "table"), ("_captcha", "false"),
+                            ("_next", URL + ("en/" if lang == "en" else "") + "?sent=1#contact")):
+            hid = soup.new_tag("input", type="hidden", value=value)
+            hid["name"] = name
+            form.append(hid)
 
     html = soup.html
     if lang == "en":

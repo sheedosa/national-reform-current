@@ -6,9 +6,6 @@
   'use strict';
   window.__nrm = true; // tells the page the script loaded; otherwise content is shown without motion
 
-  /* ---- Settings ---- */
-  var EMAIL = '';     // e.g. 'office@example.com' — the email button and address appear in the contact section once set
-
   var root = document.documentElement;
   var header = document.querySelector('.site-header');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -195,13 +192,45 @@
 
   if (reduce || !steps) stepItems.forEach(function (li) { li.classList.add('on'); });
 
-  /* ---- Contact email: the main action of the contact section ---- */
-  if (EMAIL) {
-    var mail = document.getElementById('mail');
-    var addr = document.getElementById('mail-addr');
-    mail.href = addr.href = 'mailto:' + EMAIL;
-    addr.textContent = EMAIL;
-    document.getElementById('mailbox').hidden = false;
+  /* ---- Message form: checks the fields, sends in the background, reports the result ---- */
+  var form = document.getElementById('msg');
+  if (form && !form.hidden) {
+    var statusEl = document.getElementById('msg-status');
+    var submitBtn = form.querySelector('button[type="submit"]');
+    var msg = function (key) { var el = form.querySelector('[data-msg="' + key + '"]'); return el ? el.textContent.trim() : ''; };
+    var setStatus = function (key, cls) { statusEl.textContent = msg(key); statusEl.className = 'form-status ' + (cls || ''); };
+    var fields = ['name', 'email', 'message'].map(function (n) { return form.elements[n]; });
+    var check = function (el) {
+      var bad = !el.value.trim() || !el.checkValidity();
+      var err = document.getElementById('e-' + el.name);
+      err.hidden = !bad;
+      el.setAttribute('aria-invalid', String(bad));
+      var ids = (el.getAttribute('aria-describedby') || '').split(' ').filter(function (i) { return i && i !== err.id; });
+      if (bad) ids.push(err.id);
+      if (ids.length) el.setAttribute('aria-describedby', ids.join(' ')); else el.removeAttribute('aria-describedby');
+      return !bad;
+    };
+    form.noValidate = true;
+    fields.forEach(function (el) { el.addEventListener('blur', function () { if (el.getAttribute('aria-invalid') === 'true') check(el); }); });
+    form.addEventListener('submit', function (e) {
+      var firstBad = null;
+      fields.forEach(function (el) { if (!check(el) && !firstBad) firstBad = el; });
+      if (firstBad) { e.preventDefault(); firstBad.focus(); return; }
+      var endpoint = form.getAttribute('data-ajax');
+      if (!endpoint || !window.fetch) return; // fall back to a normal form post
+      e.preventDefault();
+      if (form.elements._honey.value) { setStatus('ok', 'ok'); return; }
+      var data = {};
+      Array.prototype.forEach.call(form.elements, function (el) { if (el.name && el.name !== '_next') data[el.name] = el.value; });
+      submitBtn.disabled = true;
+      setStatus('sending');
+      fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json().then(function (j) { return r.ok && String(j.success) === 'true'; }); })
+        .then(function (ok) { if (!ok) throw new Error('rejected'); form.reset(); setStatus('ok', 'ok'); statusEl.focus(); })
+        .catch(function () { setStatus('fail', 'bad'); statusEl.focus(); })
+        .then(function () { submitBtn.disabled = false; });
+    });
+    if (/[?&]sent=1/.test(location.search)) setStatus('ok', 'ok');
   }
 
   /* ---- Start the hero sequence once fonts are in ---- */

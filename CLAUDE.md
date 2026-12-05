@@ -20,7 +20,7 @@ Charter wording and the biography are the client's text: do not rewrite them wit
 - English prose reads at about US grade 13 (7 sentences over 25 words). Left as is: it mirrors the client's Arabic charter.
 
 ## Waiting on the client
-- Contact email: set `EMAIL` in `assets/main.js`. That shows the main "Email us" button and the address in the contact section; the hero and menu "Contact" links already lead there.
+- Contact email: set `EMAIL` in `build.py` and rebuild. That switches on the message form (sent through FormSubmit; the first message triggers a one-time activation email the owner must click) and shows the address. Until then the form is hidden and the contact section shows only the social accounts.
 - Custom domain (then replace the github.io address in `src/index.html`, `build.py`, `robots.txt`, `404.html`).
 - Confirm which Facebook link is personal and which is the movement's (set from message order, 5 Dec 2026; neither could be opened).
 - Africa Press item: headline taken from the link, page not opened. Le Pont "sortie de crise" item: date not confirmed.
