@@ -509,3 +509,5 @@ html .field .hint, html .facts dt{font-size:var(--fs-small)}
   body,.section,.hero,.slogan,.contact{background:#fff!important;color:#000}
   .js .reveal{opacity:1;transform:none}
 }
+html .links a.mail-link{background:#fff;color:var(--ink);border-color:#fff}
+html .links a.mail-link:hover{background:var(--orange);border-color:var(--orange);color:var(--ink)}

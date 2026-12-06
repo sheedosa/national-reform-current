@@ -13,13 +13,12 @@ The site has two built pages: Arabic at `/` (main) and English at `/en/`.
 3. Commit and push. Do not edit `index.html` or `en/index.html` by hand.
 
 - **Portrait**: replace `assets/portrait.jpg` and `assets/portrait.webp` (square, 560×560; shown as a circle).
-- **Email**: set `EMAIL` at the top of `assets/main.js`; the email button then appears in the contact section.
 - **Logo and icons**: `assets/logo-512.png`, `logo-88.*`, `icon-192.png`, `apple-touch-icon.png`, `favicon-48.png`.
 - **Social share images**: `assets/og.png` (Arabic) and `assets/og-en.png` (English), 1200×630.
 - **Colours and type**: variables at the top of `assets/styles.css` (brand orange `#F0952A`, blue `#0580BC`).
 - **Motion**: `assets/main.js` (scroll effects) with smooth scrolling from `assets/lenis.min.js` ([Lenis](https://github.com/darkroomengineering/lenis), MIT). All motion is switched off for visitors who set "reduce motion".
 - **Hexagon graphic**: `assets/hex.svg`.
-- **Custom domain**: if you add one, replace `https://sheedosa.github.io/national-reform-current/` in `src/index.html`, `build.py`, `robots.txt` and `404.html`, then rebuild.
+- **Domain, email and form**: the three settings at the top of `build.py` (`DOMAIN`, `EMAIL`, `FORM_ON`). Read the notes in `CLAUDE.md` before changing `DOMAIN`.
 
 ## Run locally
 

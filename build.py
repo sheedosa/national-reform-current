@@ -8,10 +8,24 @@ import datetime, pathlib, re
 from bs4 import BeautifulSoup
 
 ROOT = pathlib.Path(__file__).parent
-URL = "https://sheedosa.github.io/national-reform-current/"
-# Contact email. Set it to switch on the message form (sent through FormSubmit) and the written address.
-EMAIL = ""
-SRC = (ROOT / "src/index.html").read_text(encoding="utf-8")
+GITHUB_URL = "https://sheedosa.github.io/national-reform-current/"
+GITHUB_PATH = "/national-reform-current/"
+
+# ---- Settings -------------------------------------------------------------
+# Custom domain. Leave "" while the domain's DNS does not point to GitHub Pages
+# yet: setting it writes a CNAME file, and GitHub then redirects the github.io
+# address to the domain, so the site goes offline if the domain is not ready.
+DOMAIN = ""                 # when DNS is ready: "lnrm.ly"
+# Contact email, shown in the contact section.
+EMAIL = "info@lnrm.ly"
+# Message form (sent to EMAIL through FormSubmit). Switch on only once the
+# mailbox receives mail: the first message triggers an activation email.
+FORM_ON = False
+# ---------------------------------------------------------------------------
+
+URL = f"https://{DOMAIN}/" if DOMAIN else GITHUB_URL
+PATH = "/" if DOMAIN else GITHUB_PATH
+SRC = (ROOT / "src/index.html").read_text(encoding="utf-8").replace(GITHUB_URL, URL)
 
 EN_HEAD = {
     "title": "National Reform Movement | Citizens first",
@@ -21,6 +35,8 @@ EN_HEAD = {
     "alt": "Logo of the National Reform Movement with the slogan Citizens first",
     "site_name": "National Reform Movement",
 }
+
+MAIL_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 011 1v12a1 1 0 01-1 1H3a1 1 0 01-1-1V6a1 1 0 011-1zm9 7.700L4.600 7h14.800L12 12.700zM4 8.500V17h16V8.500l-8 6.100-8-6.100z" fill-rule="evenodd"/></svg>'
 
 
 def build(lang):
@@ -54,7 +70,20 @@ def build(lang):
         a.append(hint)
 
     form = soup.select_one("#msg")
-    if EMAIL and form:
+    if EMAIL:
+        # written address as a button in the Movement's group, and in the page data
+        group = soup.select_one(".soc .links")
+        link = soup.new_tag("a", href="mailto:" + EMAIL)
+        link["class"] = "mail-link"
+        icon = BeautifulSoup(MAIL_ICON, "html.parser")
+        link.append(icon)
+        label = soup.new_tag("span", dir="ltr")
+        label.string = EMAIL
+        link.append(label)
+        group.insert(0, link)
+        ld = soup.find("script", type="application/ld+json")
+        ld.string = ld.string.replace('"@type":"Organization",', '"@type":"Organization","email":"' + EMAIL + '",', 1)
+    if EMAIL and FORM_ON and form:
         del form["hidden"]
         form["action"] = "https://formsubmit.co/" + EMAIL
         form["data-ajax"] = "https://formsubmit.co/ajax/" + EMAIL
@@ -128,3 +157,18 @@ alts = (f'<xhtml:link rel="alternate" hreflang="ar" href="{URL}"/>'
 </urlset>
 ''', encoding="utf-8")
 print("built index.html, en/index.html, sitemap.xml")
+
+# robots.txt, 404 page and CNAME follow the address settings
+(ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {URL}sitemap.xml\n", encoding="utf-8")
+p404 = ROOT / "404.html"
+t404 = p404.read_text(encoding="utf-8")
+for attr in ('href="',):
+    t404 = t404.replace(attr + GITHUB_PATH, attr + "/__BASE__/").replace(attr + "/assets/", attr + "/__BASE__/assets/")
+t404 = t404.replace('href="/en/"', 'href="/__BASE__/en/"').replace('href="/"', 'href="/__BASE__/"').replace("/__BASE__/", PATH)
+p404.write_text(t404, encoding="utf-8")
+cname = ROOT / "CNAME"
+if DOMAIN:
+    cname.write_text(DOMAIN + "\n", encoding="utf-8")
+elif cname.exists():
+    cname.unlink()
+print("address:", URL, "| email:", EMAIL or "-", "| form:", "on" if (EMAIL and FORM_ON) else "off")

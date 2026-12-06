@@ -29,8 +29,9 @@ Measured at 320, 390, 768, 1100, 1280 and 1440px, Arabic and English, by a resea
 - Not verified: real phones and in-app browsers, screen readers, 200% zoom.
 
 ## Waiting on the client
-- Contact email: set `EMAIL` in `build.py` and rebuild. That switches on the message form (sent through FormSubmit; the first message triggers a one-time activation email the owner must click) and shows the address. Until then the form is hidden and the contact section shows only the social accounts.
-- Custom domain (then replace the github.io address in `src/index.html`, `build.py`, `robots.txt`, `404.html`).
+- Domain `lnrm.ly` (given 6 Dec 2026): on that date it did not exist in DNS (NXDOMAIN), so it is NOT switched on. When its DNS points to GitHub Pages (A records 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153; `www` CNAME to `sheedosa.github.io`), set `DOMAIN = "lnrm.ly"` in `build.py`, rebuild and push. That rewrites every address, robots.txt, the 404 page and writes `CNAME`. Do not set it earlier: GitHub would redirect the github.io address to a domain that does not answer.
+- Email `info@lnrm.ly` is shown in the contact section (button + page data). The mailbox cannot receive mail until the domain exists and has mail (MX) set up.
+- Message form: set `FORM_ON = True` in `build.py` once the mailbox works (sent through FormSubmit; the first message triggers a one-time activation email the owner must click).
 - Confirm which Facebook link is personal and which is the movement's (set from message order, 5 Dec 2026; neither could be opened).
 - Africa Press item: headline taken from the link, page not opened. Le Pont "sortie de crise" item: date not confirmed.
 - His role: Le Pont de Genève (2 Dec 2026) says he "préside" the movement; the site states no role until the client asks.
