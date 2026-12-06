@@ -9,7 +9,6 @@
   var root = document.documentElement;
   var header = document.querySelector('.site-header');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var HEADER_OFFSET = 84;
 
   /* ---- Smooth scrolling ---- */
   var lenis = null;
@@ -17,7 +16,7 @@
     lenis = new window.Lenis({ lerp: 0.1, wheelMultiplier: 1, anchors: false, autoRaf: true });
   }
   function scrollToEl(el) {
-    if (lenis) lenis.scrollTo(el, { offset: -HEADER_OFFSET, duration: 1.2 });
+    if (lenis) lenis.scrollTo(el, { duration: 1.2 }); // Lenis already applies the page's scroll-padding-top (84px)
     else el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
   }
 
@@ -69,17 +68,8 @@
   });
   if (location.hash && lenis) {
     var start = document.getElementById(location.hash.slice(1));
-    if (start) window.addEventListener('load', function () { lenis.scrollTo(start, { offset: -HEADER_OFFSET, immediate: true }); });
+    if (start) window.addEventListener('load', function () { lenis.scrollTo(start, { immediate: true }); });
   }
-
-  /* ---- Stagger children inside revealed blocks ---- */
-  document.querySelectorAll('.principles > li, .vision > li, .exp > li, .press > a, .trio > article, .tags > li').forEach(function (el) {
-    var i = Array.prototype.indexOf.call(el.parentNode.children, el);
-    el.classList.add('stg');
-    el.style.setProperty('--i', String(Math.min(i, 8)));
-    if (!el.closest('.reveal')) el.parentNode.classList.add('reveal');
-  });
-  document.querySelectorAll('.head h2, .contact h2').forEach(function (h) { h.classList.add('wipe'); });
 
   /* ---- Pull quote: split into words that brighten as you scroll ---- */
   var pull = document.querySelector('.pull');
@@ -106,7 +96,7 @@
     }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
   } else {
-    document.querySelectorAll('.reveal, .wipe').forEach(function (el) { el.classList.add('in'); });
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
   }
   if ('IntersectionObserver' in window) {
     var links = {};
@@ -126,12 +116,9 @@
 
   /* ---- Scroll-linked motion ---- */
   var thread = document.querySelector('.thread i');
-  var heroCopy = document.querySelector('.hero-copy');
   var weave = document.querySelector('.weave');
-  var hexes = Array.prototype.slice.call(document.querySelectorAll('.hex'));
   var steps = document.querySelector('.steps');
   var stepItems = steps ? Array.prototype.slice.call(steps.children) : [];
-  var portraitImg = document.querySelector('.portrait img');
   var vh = window.innerHeight, max = 1, lastY = 0, ticking = false;
 
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -144,10 +131,8 @@
     var y = window.scrollY;
 
     // read layout first
-    var hexRects = hexes.map(function (h) { return h.parentNode.getBoundingClientRect(); });
     var stepsRect = steps ? steps.getBoundingClientRect() : null;
     var pullRect = words.length ? pull.getBoundingClientRect() : null;
-    var portRect = portraitImg ? portraitImg.closest('.portrait').getBoundingClientRect() : null;
 
     // then write
     thread.style.transform = 'scaleY(' + clamp(y / max, 0, 1).toFixed(4) + ')';
@@ -157,17 +142,7 @@
 
     if (reduce) return;
 
-    if (heroCopy && y < vh * 1.2) {
-      heroCopy.style.transform = 'translate3d(0,' + (y * 0.22).toFixed(1) + 'px,0)';
-      heroCopy.style.opacity = clamp(1 - y / (vh * 0.75), 0, 1).toFixed(3);
-      if (weave) weave.style.transform = 'translate3d(0,' + (y * 0.1).toFixed(1) + 'px,0) scale(' + (1 - clamp(y / vh, 0, 1) * 0.06).toFixed(4) + ')';
-    }
-
-    hexes.forEach(function (h, i) {
-      var r = hexRects[i];
-      if (r.bottom < -200 || r.top > vh + 200) return;
-      h.style.setProperty('--py', (-r.top * 0.18).toFixed(1) + 'px');
-    });
+    if (weave && y < vh * 1.2) weave.style.transform = 'translate3d(0,' + (y * 0.1).toFixed(1) + 'px,0) scale(' + (1 - clamp(y / vh, 0, 1) * 0.06).toFixed(4) + ')';
 
     if (stepsRect) {
       var p = progress(stepsRect, 0.9, 0.45);
@@ -177,7 +152,7 @@
 
     if (pullRect) {
       var q = progress(pullRect, 0.85, 0.3) * (words.length + 2);
-      words.forEach(function (w, i) { w.style.setProperty('--o', clamp(q - i, 0.22, 1).toFixed(2)); });
+      words.forEach(function (w, i) { w.style.setProperty('--o', clamp(q - i, 0.45, 1).toFixed(2)); });
     }
 
   }

@@ -19,6 +19,15 @@ Charter wording and the biography are the client's text: do not rewrite them wit
 - Removed the decorative scroll-mouse icon (opinion, not evidence).
 - English prose reads at about US grade 13 (7 sentences over 25 words). Left as is: it mirrors the client's Arabic charter.
 
+## Design pass of 6 December 2026 (spec and numbers: see git history of this note)
+Measured at 320, 390, 768, 1100, 1280 and 1440px, Arabic and English, by a research agent; applied by a second agent; re-checked by the lead.
+- Buttons: one family. 44px in the header, 52px everywhere else, 56px for the CV row. Solid white = the main action of a view (orange on hover); outline = everything else. Orange is never a button's resting fill (it belongs to the motto pill, numerals, rules and dots).
+- Radius scale: 8px (fields), 14px (form, CV, photo), 999px (things you press, the motto), 50% (logo, dots). Nothing else.
+- Panels: only the message form is a boxed panel. Principles are a numbered list, approach topics are heading+prose rows, the press archive is an index (outlet and date in their own column from 900px), social groups are ruled, not boxed.
+- Motion budget: keep the hero drawing, slogan progress, word-by-word quote, header hide/show, one 0.45s fade per block (23 blocks). No per-child stagger, heading wipes, hover movement on non-links, hero text fade, or hexagon parallax. Hexagon artwork is in the hero only.
+- Fixed defects: Arabic mobile menu was 17.6px vs 28.8px in English; CV row had no visible focus ring; English h1 wrapped to 3 lines; "Reconciliation" overflowed its column; hero text faded to 3.44:1 while on screen; menu links landed 168px down instead of 84px (offset applied twice with Lenis).
+- Not verified: real phones and in-app browsers, screen readers, 200% zoom.
+
 ## Waiting on the client
 - Contact email: set `EMAIL` in `build.py` and rebuild. That switches on the message form (sent through FormSubmit; the first message triggers a one-time activation email the owner must click) and shows the address. Until then the form is hidden and the contact section shows only the social accounts.
 - Custom domain (then replace the github.io address in `src/index.html`, `build.py`, `robots.txt`, `404.html`).
