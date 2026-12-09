@@ -29,8 +29,8 @@ Measured at 320, 390, 768, 1100, 1280 and 1440px, Arabic and English, by a resea
 - Not verified: real phones and in-app browsers, screen readers, 200% zoom.
 
 ## Waiting on the client
-- Domain `lnrm.ly` (given 6 Dec 2026): on that date it did not exist in DNS (NXDOMAIN), so it is NOT switched on. When its DNS points to GitHub Pages (A records 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153; `www` CNAME to `sheedosa.github.io`), set `DOMAIN = "lnrm.ly"` in `build.py`, rebuild and push. That rewrites every address, robots.txt, the 404 page and writes `CNAME`. Do not set it earlier: GitHub would redirect the github.io address to a domain that does not answer.
-- Email `info@lnrm.ly` is shown in the contact section (button + page data). The mailbox cannot receive mail until the domain exists and has mail (MX) set up.
+- Domain: the registered domain is `inrm.ly` (letter i; `lnrm.ly` with an L does not exist). Connected 9 Dec 2026: `DOMAIN = "inrm.ly"` in `build.py` writes `CNAME` and every address. To go back to the github.io address, set `DOMAIN = ""` and rebuild.
+- Email `info@inrm.ly` is shown in the contact section. On 9 Dec 2026 the domain had no mail (MX) records, so the mailbox could not receive mail yet.
 - Message form: set `FORM_ON = True` in `build.py` once the mailbox works (sent through FormSubmit; the first message triggers a one-time activation email the owner must click).
 - Confirm which Facebook link is personal and which is the movement's (set from message order, 5 Dec 2026; neither could be opened).
 - Africa Press item: headline taken from the link, page not opened. Le Pont "sortie de crise" item: date not confirmed.

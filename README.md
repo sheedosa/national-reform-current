@@ -2,7 +2,7 @@
 
 Bilingual (Arabic / English) single-page site. Plain HTML, CSS and JavaScript: no build step, no dependencies, fonts self-hosted.
 
-Live: https://sheedosa.github.io/national-reform-current/
+Live: https://inrm.ly/
 
 ## Editing
 

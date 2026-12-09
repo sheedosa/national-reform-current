@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sheedosa.github.io/national-reform-current/sitemap.xml
+Sitemap: https://inrm.ly/sitemap.xml

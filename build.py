@@ -15,9 +15,9 @@ GITHUB_PATH = "/national-reform-current/"
 # Custom domain. Leave "" while the domain's DNS does not point to GitHub Pages
 # yet: setting it writes a CNAME file, and GitHub then redirects the github.io
 # address to the domain, so the site goes offline if the domain is not ready.
-DOMAIN = ""                 # when DNS is ready: "lnrm.ly"
+DOMAIN = "inrm.ly"
 # Contact email, shown in the contact section.
-EMAIL = "info@lnrm.ly"
+EMAIL = "info@inrm.ly"
 # Message form (sent to EMAIL through FormSubmit). Switch on only once the
 # mailbox receives mail: the first message triggers an activation email.
 FORM_ON = False
