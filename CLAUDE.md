@@ -31,6 +31,7 @@ Measured at 320, 390, 768, 1100, 1280 and 1440px, Arabic and English, by a resea
 ## Waiting on the client
 - Domain: the registered domain is `inrm.ly` (letter i; `lnrm.ly` with an L does not exist). Connected 9 Dec 2026: `DOMAIN = "inrm.ly"` in `build.py` writes `CNAME` and every address. To go back to the github.io address, set `DOMAIN = ""` and rebuild.
 - Email `info@inrm.ly` is shown in the contact section. On 9 Dec 2026 the domain had no mail (MX) records, so the mailbox could not receive mail yet.
+- English spelling of his name is "Nasser Alsanusi" everywhere (owner's decision, 9 Dec 2026, to match his X and TikTok handles). Real headlines from other outlets and the historical terms "Senussi zawiya" / "Senussi heritage" keep their own spelling. His address `alsanusi@inrm.ly` (`PERSONAL_EMAIL` in `build.py`) is shown with his personal accounts; the mailbox must be created.
 - Message form: set `FORM_ON = True` in `build.py` once the mailbox works (sent through FormSubmit; the first message triggers a one-time activation email the owner must click).
 - Confirm which Facebook link is personal and which is the movement's (set from message order, 5 Dec 2026; neither could be opened).
 - Africa Press item: headline taken from the link, page not opened. Le Pont "sortie de crise" item: date not confirmed.

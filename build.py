@@ -18,6 +18,8 @@ GITHUB_PATH = "/national-reform-current/"
 DOMAIN = "inrm.ly"
 # Contact email, shown in the contact section.
 EMAIL = "info@inrm.ly"
+# Nasser Alsanusi's own address, shown with his personal accounts.
+PERSONAL_EMAIL = "alsanusi@inrm.ly"
 # Message form (sent to EMAIL through FormSubmit). Switch on only once the
 # mailbox receives mail: the first message triggers an activation email.
 FORM_ON = False
@@ -83,6 +85,17 @@ def build(lang):
         group.insert(0, link)
         ld = soup.find("script", type="application/ld+json")
         ld.string = ld.string.replace('"@type":"Organization",', '"@type":"Organization","email":"' + EMAIL + '",', 1)
+    if PERSONAL_EMAIL:
+        groups = soup.select(".soc .links")
+        if len(groups) > 1:
+            link = soup.new_tag("a", href="mailto:" + PERSONAL_EMAIL)
+            link.append(BeautifulSoup(MAIL_ICON, "html.parser"))
+            label = soup.new_tag("span", dir="ltr")
+            label.string = PERSONAL_EMAIL
+            link.append(label)
+            groups[1].insert(0, link)
+        ld = soup.find("script", type="application/ld+json")
+        ld.string = ld.string.replace('"@type":"Person",', '"@type":"Person","email":"' + PERSONAL_EMAIL + '",', 1)
     if EMAIL and FORM_ON and form:
         del form["hidden"]
         form["action"] = "https://formsubmit.co/" + EMAIL
